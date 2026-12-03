@@ -182,8 +182,10 @@ img{display:block}
   font-size:clamp(1.05rem,2.2vw,1.45rem);font-weight:400;line-height:1.4;
   color:rgba(255,255,255,.92);
 }
-.hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;pointer-events:auto}
+.hero__cta{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:max-content;max-width:100%;margin-top:30px;pointer-events:auto}
+.hero__cta .btn{text-align:center}
 .amazon-flag{display:inline-block;font-size:1.5em;line-height:1;vertical-align:middle;flex-shrink:0}
+.amazon-logo{display:inline-block;width:1.6em;height:1.6em;fill:currentColor;vertical-align:middle;flex-shrink:0;margin:-.3em .1em -.2em .05em}
 .hero__local{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px;pointer-events:auto}
 .hero__local a{
   display:inline-flex;align-items:center;min-height:44px;
@@ -427,11 +429,23 @@ img{display:block}
   font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;color:var(--olive-soft);
   margin-top:8px;
 }
-/* Distributor feature - same register card, full width. */
-.register--single{grid-template-columns:1fr}
-.register--single .reg__item{min-height:280px}
-.register--single .reg__logo{padding:0 4px}
-.register--single .reg__logo img{width:min(640px,100%);max-height:none;opacity:1}
+/* Distributors in Canada - four slim register cards in one row. */
+.register--dist{grid-template-columns:repeat(4,minmax(0,1fr))}
+.register--dist .reg__item{min-height:0;padding:12px 14px 12px;grid-template-rows:auto 1fr auto auto}
+.register--dist .reg__no{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase}
+.register--dist .reg__logo{height:72px;padding:10px 4px}
+.register--dist .reg__logo a{height:100%;align-items:center}
+.register--dist .reg__logo img{max-height:52px;opacity:1}
+.register--dist .reg__name{padding-top:10px;font-size:.68rem}
+.register--dist .reg__meta{margin-top:5px;font-size:.6rem;letter-spacing:.1em}
+.register--dist .reg__meta strong{color:#fff;font-weight:600}
+.register--dist .reg__wordmark--dist{
+  display:flex;align-items:center;justify-content:center;height:72px;padding:10px 4px;
+  font-family:var(--display);font-weight:800;font-size:2.1rem;letter-spacing:.06em;color:#fff;
+}
+.reg-sub__flag{display:inline-flex}
+.reg__flag--head{width:22px;margin-left:0}
+@media(max-width:780px){.register--dist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #reg-toronto .register{grid-template-columns:repeat(4,1fr)}
 /* A register entry that takes the entire row to itself. */
 .reg__item--full{grid-column:1/-1}
@@ -463,15 +477,12 @@ a.reg__wordmark:hover{text-decoration:underline}
 .reg__star{color:var(--olive-soft);margin-right:7px;font-size:.66rem;vertical-align:1px}
 @media(max-width:520px){
   .register,#reg-toronto .register{grid-template-columns:repeat(2,1fr)}
-  /* Keep single-feature cards (e.g. Sysco distributor) full-width on mobile. */
-  .register--single{grid-template-columns:1fr}
   .reg__item{min-height:170px;padding:13px 13px 11px}
   .reg__logo img{max-height:78px}
   .reg__item--feature{min-height:240px}
   .reg__item--feature .reg__logo img{max-height:150px}
-  /* Let the lone distributor logo fill its full-width box on mobile. */
-  .register--single .reg__item{min-height:240px}
-  .register--single .reg__logo img{width:100%}
+  .register--dist .reg__item{min-height:0;padding:11px 12px}
+  .register--dist .reg__logo img{max-height:44px}
   .reg__name{font-size:.66rem}
   .reg__wordmark{font-size:1.12rem}
 }
@@ -667,9 +678,10 @@ a.reg__wordmark:hover{text-decoration:underline}
 /* ===================== MOBILE ===================== */
 @media(max-width:780px){
   .scrub{height:440vh}
-  .hero__cta{display:grid;grid-template-columns:1fr auto;gap:8px;max-width:400px}
-  .hero__cta .btn{padding:16px 12px;font-size:.65rem;letter-spacing:.1em;text-align:center}
-  .hero__cta .hero__amazon-soon{grid-column:1 / -1;order:1}
+  .hero__cta{gap:8px;width:100%;max-width:400px}
+  .hero__cta .btn{padding:16px 12px;font-size:.65rem;letter-spacing:.1em}
+  .hero__local{gap:0 18px}
+  .hero__local a{letter-spacing:.03em}
   .cta-row{flex-direction:column;align-items:stretch}
   .cta-row .btn{width:100%}
   .footer__inner{flex-direction:column;align-items:flex-start}
@@ -768,8 +780,6 @@ body:has(.entry[open]){overflow:hidden}
 .reg-map__key--star::before{background:#4cbb17;box-shadow:0 0 0 3px rgba(76,187,23,.3)}
 .reg-map__key--multi::before{content:"2";width:14px;height:14px;display:grid;place-items:center;font:600 8px/1 var(--mono);color:#0e110c}
 .reg-map__key--soon::before{background:transparent;border:2px dashed #4cbb17;box-shadow:none}
-.reg-map__also{margin:14px 0 18px;font-size:.66rem;letter-spacing:.06em;line-height:1.6;color:var(--muted)}
-.reg-map__also span{color:var(--olive);letter-spacing:.12em;text-transform:uppercase}
 #reg-toronto .reg-map{margin-top:8px}
 @media(max-width:520px){.reg-map__canvas{height:440px}.reg-map__area{padding:7px 10px;font-size:.6rem}}
 
