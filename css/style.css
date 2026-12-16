@@ -221,6 +221,10 @@ img{display:block}
   font-size:clamp(2.6rem,8vw,6rem);line-height:.98;letter-spacing:-.02em;
 }
 .statement__text em{font-style:normal;color:var(--olive-soft)}
+.statement__lede{
+  margin:32px 0 0;width:min(52ch,calc(100vw - 40px));
+  font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.55;color:var(--brine);text-shadow:0 1px 14px rgba(0,0,0,.65);
+}
 .statement__sub{
   margin-top:28px;margin-bottom:0;max-width:34ch;
   color:var(--olive-soft);letter-spacing:.04em;line-height:1.4;
